@@ -446,6 +446,18 @@
     background:var(--panel); opacity:0; transition:opacity .25s ease;
   }
   .proj:hover::before{opacity:1;}
+  /* vista previa del proyecto detrás de la fila: se funde hacia la izquierda y se aclara al pasar el mouse */
+  .proj::after{
+    content:''; position:absolute; z-index:-1; top:0; bottom:0; left:32%; right:calc(-1 * var(--pad));
+    background:var(--shot) center / cover no-repeat;
+    -webkit-mask-image:linear-gradient(to right, transparent, #000 60%), linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+    -webkit-mask-composite:source-in; mask-composite:intersect;
+    mask-image:linear-gradient(to right, transparent, #000 60%), linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+    opacity:.16; filter:blur(2px) saturate(.85);
+    transition:opacity .4s ease, filter .4s ease;
+  }
+  .proj:hover::after, .proj:focus-within::after{opacity:.42; filter:blur(0) saturate(1);}
+  @media (max-width:640px){ .proj::after{left:0; opacity:.12;} }
   .proj-idx{color:var(--faint); padding-top:10px; transition:color .25s ease;}
   .proj:hover .proj-idx{color:var(--accent);}
   .proj-name{
@@ -835,7 +847,7 @@
       </header>
 
       <ol class="rows">
-        <li class="proj">
+        <li class="proj" style="--shot:url('assets/proyectos/preview-mi-ternerita.webp')">
           <span class="proj-idx label">//01</span>
           <div>
             <h3 class="proj-name">Mi Ternerita</h3>
@@ -848,7 +860,7 @@
           <div class="proj-act"><a class="proj-btn label" href="https://miternerita.app/" target="_blank" rel="noopener"><span data-i18n="act.demo">Ver demo</span> <span class="arr" aria-hidden="true">↗</span></a></div>
         </li>
 
-        <li class="proj" data-project="notilab">
+        <li class="proj" data-project="notilab" style="--shot:url('assets/proyectos/notilab-2.jpg')">
           <span class="proj-idx label">//02</span>
           <div>
             <h3 class="proj-name">Notilab</h3>
@@ -861,7 +873,7 @@
           <div class="proj-act"><button class="proj-btn label" type="button" aria-haspopup="dialog"><span data-i18n="act.details">Ver detalles</span> <span class="arr" aria-hidden="true">↗</span></button></div>
         </li>
 
-        <li class="proj">
+        <li class="proj" style="--shot:url('assets/proyectos/preview-casino-mirage.webp')">
           <span class="proj-idx label">//03</span>
           <div>
             <h3 class="proj-name">Casino Mirage</h3>
@@ -874,7 +886,7 @@
           <div class="proj-act"><a class="proj-btn label" href="https://themidrage.vercel.app/" target="_blank" rel="noopener"><span data-i18n="act.demo">Ver demo</span> <span class="arr" aria-hidden="true">↗</span></a></div>
         </li>
 
-        <li class="proj">
+        <li class="proj" style="--shot:url('assets/proyectos/preview-blasphemous.webp')">
           <span class="proj-idx label">//04</span>
           <div>
             <h3 class="proj-name">Blasphemous</h3>
@@ -887,7 +899,7 @@
           <div class="proj-act"><a class="proj-btn label" href="https://blasphemousfan.vercel.app/" target="_blank" rel="noopener"><span data-i18n="act.demo">Ver demo</span> <span class="arr" aria-hidden="true">↗</span></a></div>
         </li>
 
-        <li class="proj">
+        <li class="proj" style="--shot:url('assets/proyectos/preview-circula.webp')">
           <span class="proj-idx label">//05</span>
           <div>
             <h3 class="proj-name">Circula</h3>
@@ -900,7 +912,7 @@
           <div class="proj-act"><a class="proj-btn label" href="https://iflam3.github.io/Circula/" target="_blank" rel="noopener"><span data-i18n="act.demo">Ver demo</span> <span class="arr" aria-hidden="true">↗</span></a></div>
         </li>
 
-        <li class="proj">
+        <li class="proj" style="--shot:url('assets/proyectos/preview-perifericos.webp')">
           <span class="proj-idx label">//06</span>
           <div>
             <h3 class="proj-name" data-i18n="p4.title">Detección de periféricos</h3>
